@@ -17,11 +17,14 @@ on:
 
 jobs:
   deploy:
+    permissions:
+      contents: read
+      packages: write
     uses: KaranBoob/tlh-real-gitops/.github/workflows/deploy.yml@main
     with:
       service_name: demo-be-api
       artifact: promote
       runner_label: tlh-be-runner
-      version: ${{ inputs.version }}
+      version: ${{ github.event.inputs.version || '' }}
     secrets:
       GITOPS_TOKEN: ${{ secrets.GITOPS_TOKEN }}
