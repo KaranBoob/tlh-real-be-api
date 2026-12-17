@@ -20,11 +20,14 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: KaranBoob/tlh-real-gitops/.github/workflows/deploy.yml@main
+    uses: KaranBoob/tlh-real-gitops/.github/workflows/deploy-old-4pod.yml@main
     with:
       service_name: demo-be-api
+      image_name: demo-be-api
       artifact: promote
       runner_label: tlh-be-runner
+      gitops_repo: tlh-real-gitops
       version: ${{ github.event.inputs.version || '' }}
     secrets:
-      GITOPS_TOKEN: ${{ secrets.GITOPS_TOKEN }}
+      GITOPS_PAT: ${{ secrets.GITOPS_TOKEN }}
+      GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
