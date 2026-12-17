@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: KaranBoob/tlh-real-gitops/.github/workflows/deploy-old-4pod.yml@main
+    uses: KaranBoob/tlh-real-gitops/.github/workflows/deploy-v2-1pod.yml@main
     with:
       service_name: demo-be-api
       image_name: demo-be-api
