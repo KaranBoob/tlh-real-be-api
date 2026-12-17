@@ -27,6 +27,7 @@ jobs:
       artifact: promote
       runner_label: tlh-be-runner
       gitops_repo: tlh-real-gitops
+      buildkit_endpoint: tcp://buildkitd.buildkit.svc.cluster.local:1234
       version: ${{ github.event.inputs.version || '' }}
     secrets:
       GITOPS_PAT: ${{ secrets.GITOPS_TOKEN }}

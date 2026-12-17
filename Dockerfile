@@ -8,7 +8,7 @@ WORKDIR /app
 COPY --chown=node:node server.mjs ./server.mjs
 
 # รันด้วย non-root user (uid 1000) เสมอ
-USER node
+USER 1000
 EXPOSE 8080
 
 CMD ["node", "server.mjs"]
