@@ -10,7 +10,7 @@ import os from 'node:os';
 const PORT = Number(process.env.PORT) || 8080;
 const APP_ENV = process.env.APP_ENV || 'dev';
 const APP_VERSION = process.env.APP_VERSION || 'v1.0.1-dev';
-const APP_MESSAGE = process.env.APP_MESSAGE || 'bench-phase2-buildkit-warm';
+const APP_MESSAGE = process.env.APP_MESSAGE || 'poc-v2-min-1';
 
 const server = http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');

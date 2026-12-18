@@ -11,24 +11,36 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version บน staging ที่จะ promote ขึ้น prod (เช่น v1.0.1)"
+        description: "Version บน staging ที่จะ promote ขึ้น prod (เช่น v2.0.0)"
         required: true
         type: string
+      allow_rollback:
+        description: "Allow rollback to older prod version"
+        required: false
+        type: boolean
+        default: false
+      break_glass_reason:
+        description: "Reason (>=20 chars) if deploying untested version"
+        required: false
+        type: string
+        default: ""
 
 jobs:
   deploy:
     permissions:
       contents: read
       packages: write
-    uses: KaranBoob/tlh-real-gitops/.github/workflows/deploy-v2-1pod.yml@main
+    uses: KaranBoob/tlh-real-gitops/.github/workflows/deploy-v2.yml@main
     with:
       service_name: demo-be-api
       image_name: demo-be-api
       artifact: promote
       runner_label: tlh-be-runner
       gitops_repo: tlh-real-gitops
-      buildkit_endpoint: tcp://buildkitd.buildkit.svc.cluster.local:1234
+      registry_cache_mode: min
       version: ${{ github.event.inputs.version || '' }}
+      allow_rollback: ${{ github.event.inputs.allow_rollback == true }}
+      break_glass_reason: ${{ github.event.inputs.break_glass_reason || '' }}
     secrets:
       GITOPS_PAT: ${{ secrets.GITOPS_TOKEN }}
       GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
