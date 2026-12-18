@@ -37,7 +37,7 @@ jobs:
       artifact: promote
       runner_label: tlh-be-runner
       gitops_repo: tlh-real-gitops
-      registry_cache_mode: max
+      registry_cache_mode: min
       version: ${{ github.event.inputs.version || '' }}
       allow_rollback: ${{ github.event.inputs.allow_rollback == true }}
       break_glass_reason: ${{ github.event.inputs.break_glass_reason || '' }}
